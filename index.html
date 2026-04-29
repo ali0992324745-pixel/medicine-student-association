@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رابطة طلاب طب كلية الجزيرة | GCMST MSA</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* المتغيرات الأساسية للألوان */
+    :root {
+      --primary: #0f3557; 
+      --secondary: #c9a24a;  
+      --maroon: #6a1731;  
+      --light-bg: #f4f7f6;
+      --text-dark: #2d3436;
+      --text-muted: #636e72;
+      --card-bg: #ffffff;
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --radius: 15px;
+      --transition: all 0.3s ease;
+    }
+
+    /* الوضع الليلي */
+    [data-theme="dark"] {
+      --light-bg: #121212;
+      --text-dark: #f5f6fa;
+      --text-muted: #a4b0be;
+      --card-bg: #1e272e;
+      --primary: #c9a24a;
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', sans-serif; background-color: var(--light-bg); color: var(--text-dark); line-height: 1.6; transition: var(--transition); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* شريط الملاحة Navbar */
+    nav { background: var(--card-bg); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: var(--transition); }
+    .nav-content { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 900; font-size: 1.5rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: var(--transition); }
+    .nav-links a:hover { color: var(--secondary); }
+    .theme-toggle { background: none; border: none; cursor: pointer; font-size: 1.2rem; }
+
+    /* القسم الرئيسي Hero Section */
+    .hero { padding: 100px 0; text-align: center; background: linear-gradient(135deg, rgba(15, 53, 87, 0.95), rgba(106, 23, 49, 0.9)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80') center/cover; color: white; border-radius: 0 0 50px 50px; position: relative; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 15px; font-weight: 900; }
+    .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
+    .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 30px; background: var(--secondary); color: white; text-decoration: none; border-radius: 30px; font-weight: bold; transition: var(--transition); border: 2px solid var(--secondary); }
+    .btn:hover { background: transparent; transform: translateY(-3px); }
+    .btn-outline { background: transparent; border-color: white; }
+    .btn-outline:hover { background: white; color: var(--primary); }
+
+    /* العناوين المشتركة للأقسام */
+    section { padding: 80px 0; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 10px; position: relative; display: inline-block; }
+    .section-title h2::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 50px; height: 3px; background: var(--secondary); border-radius: 5px; }
+    .section-title p { color: var(--text-muted); }
+
+    /* شبكة مكاتب الرابطة */
+    .offices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+    .office-card { background: var(--card-bg); padding: 30px 20px; border-radius: var(--radius); box-shadow: var(--card-shadow); text-align: center; transition: var(--transition); border-top: 4px solid transparent; }
+    .office-card:hover { transform: translateY(-10px); border-top-color: var(--secondary); }
+    .office-card .icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+    .office-card h3 { color: var(--text-dark); margin-bottom: 10px; }
+    .office-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
+    .contact-links { display: flex; justify-content: center; gap: 10px; }
+    .contact-links a { padding: 5px 15px; font-size: 0.8rem; border-radius: 20px; text-decoration: none; color: white; background: var(--primary); transition: 0.3s; }
+    .contact-links a:hover { opacity: 0.8; }
+    .wa-btn { background: #25D366 !important; }
+    .tg-btn { background: #0088cc !important; }
+
+    /* منصة الاختبارات والمواد */
+    .edu-platform { background: var(--card-bg); border-radius: var(--radius); padding: 40px; box-shadow: var(--card-shadow); display: flex; flex-wrap: wrap; gap: 30px; align-items: center; justify-content: space-around; }
+    .edu-card { flex: 1; min-width: 280px; text-align: center; padding: 20px; border: 1px dashed var(--primary); border-radius: var(--radius); transition: 0.3s; }
+    .edu-card:hover { background: rgba(15, 53, 87, 0.05); }
+    .edu-card h3 { margin: 15px 0; color: var(--primary); }
+
+    /* معرض الصور */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+    .gallery-item { overflow: hidden; border-radius: var(--radius); height: 250px; cursor: pointer; position: relative; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .gallery-item:hover img { transform: scale(1.1); }
+    .gallery-item .overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 20px 15px; transform: translateY(100%); transition: 0.3s; }
+    .gallery-item:hover .overlay { transform: translateY(0); }
+
+    /* بوت المحادثة الذكي */
+    .chat-widget { position: fixed; bottom: 20px; left: 20px; z-index: 10000; font-family: 'Cairo', sans-serif; }
+    .chat-button { width: 65px; height: 65px; border-radius: 50%; background: var(--primary); color: white; display: grid; place-items: center; font-size: 2rem; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.3); transition: 0.3s; border: 3px solid white; }
+    .chat-button:hover { transform: scale(1.1); background: var(--secondary); }
+    .chat-window { position: absolute; bottom: 80px; left: 0; width: 350px; height: 500px; background: var(--card-bg); border-radius: 20px; box-shadow: var(--card-shadow); display: none; flex-direction: column; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); }
+    .chat-window.active { display: flex; animation: slideUp 0.3s ease; }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .chat-header { background: var(--primary); color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+    .chat-body { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: var(--light-bg); }
+    .msg { max-width: 85%; padding: 12px 15px; border-radius: 15px; font-size: 0.95rem; line-height: 1.5; }
+    .bot-msg { background: #e0e0e0; align-self: flex-start; border-bottom-right-radius: 2px; color: #333; }
+    [data-theme="dark"] .bot-msg { background: #333; color: white; }
+    .user-msg { background: var(--primary); color: white; align-self: flex-end; border-bottom-left-radius: 2px; }
+    .typing { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; display: none; padding: 0 10px; }
+    .chat-input { padding: 15px; background: var(--card-bg); border-top: 1px solid rgba(0,0,0,0.05); display: flex; gap: 8px; }
+    .chat-input input { flex: 1; border: 1px solid #ddd; padding: 10px 15px; border-radius: 20px; outline: none; background: var(--light-bg); color: var(--text-dark); }
+    .chat-input button { background: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 20px; cursor: pointer; transition: 0.2s; font-weight: bold; }
+    .chat-input button:hover { background: var(--secondary); }
+
+    /* الفوتر */
+    footer { background: var(--primary); color: white; padding: 40px 0; text-align: center; }
+    footer p { opacity: 0.8; font-size: 0.9rem; }
+
+    /* شاشات الجوال */
+    @media (max-width: 768px) {
+      .nav-links { display: none; } /* يمكن إضافة قائمة هامبرغر لاحقاً */
+      .hero { padding: 60px 0; }
+      .chat-window { width: 300px; height: 450px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-content">
+      <a href="#" class="logo">GCMST <span style="color: var(--secondary);">MSA</span></a>
+      <ul class="nav-links">
+        <li><a href="#offices">المكاتب</a></li>
+        <li><a href="#education">المنصة التعليمية</a></li>
+        <li><a href="#gallery">المعرض</a></li>
+      </ul>
+      <button class="theme-toggle" id="theme-btn">🌙</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <h1>رابطة طلاب طب كلية الجزيرة</h1>
+      <p>صوت الطلاب ونبض الكلية - معاً نحو تميز طبي رائد باستخدام أحدث التقنيات</p>
+      <div class="hero-btns">
+        <a href="#education" class="btn">المنصة التعليمية والاختبارات</a>
+        <a href="#offices" class="btn btn-outline">تواصل مع المكاتب</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="offices" class="container">
+    <div class="section-title">
+      <h2>مكاتب الرابطة التنفيذية</h2>
+      <p>نعمل كفريق واحد لتلبية احتياجات الطلاب في كافة المجالات</p>
+    </div>
+    
+    <div class="offices-grid">
+      <div class="office-card" style="border-top-color: var(--secondary);">
+        <span class="icon">👑</span>
+        <h3>رئيس الرابطة</h3>
+        <p>تمثيل الطلاب والإشراف العام على جميع أعمال الرابطة.</p>
+        <div class="contact-links">
+          <a href="#" class="wa-btn">واتساب</a>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <span class="icon">⚙️</span>
+        <h3>المكتب التنفيذي</h3>
+        <p>إدارة سير العمل اليومي وتنسيق الجهود بين المكاتب المختلفة.</p>
+        <div class="contact-links">
+          <a href="#">تواصل</a>
+        </div>
+      </div>
+
+      <div class="office-card" style="border-top-color: #00d2ff;">
+        <span class="icon">🤖</span>
+        <h3>مكتب الذكاء الاصطناعي</h3>
+        <p>تطوير أدوات ذكية ومساعدة الطلاب تكنولوجياً (مثل هذا البوت).</p>
+        <div class="contact-links">
+          <a href="#" class="tg-btn">تيليجرام</a>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <span class="icon">📚</span>
+        <h3>المكتب الأكاديمي</h3>
+        <p>توفير المراجع، الملخصات، ومتابعة القضايا الأكاديمية للطلاب.</p>
+        <div class="contact-links">
+          <a href="#" class="wa-btn">واتساب</a>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <span class="icon">📢</span>
+        <h3>المكتب الإعلامي</h3>
+        <p>تغطية الفعاليات وإدارة منصات التواصل الاجتماعي للرابطة.</p>
+        <div class="contact-links">
+          <a href="#">المنصات</a>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <span class="icon">🤝</span>
+        <h3>مكتب العلاقات</h3>
+        <p>بناء الشراكات والروابط مع الجهات الخارجية والمنظمات.</p>
+        <div class="contact-links">
+          <a href="#" class="tg-btn">تيليجرام</a>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <span class="icon">💰</span>
+        <h3>الشؤون المالية</h3>
+        <p>إدارة ميزانية الرابطة وتمويل الأنشطة والمشاريع الطلابية.</p>
+        <div class="contact-links">
+          <a href="#">تواصل</a>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <span class="icon">🛡️</span>
+        <h3>مكتب الإشراف</h3>
+        <p>مراقبة الجودة، تقييم الأداء، وضمان الالتزام باللوائح.</p>
+        <div class="contact-links">
+          <a href="#">تقديم شكوى</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" style="background: var(--card-bg); padding: 80px 0;">
+    <div class="container">
+      <div class="section-title">
+        <h2>المنصة الأكاديمية</h2>
+        <p>بوابتك للتميز - امتحانات سابقة ومراجع شاملة</p>
+      </div>
+      
+      <div class="edu-platform">
+        <div class="edu-card">
+          <span style="font-size: 4rem;">📝</span>
+          <h3>منصة الاختبارات (MCQs)</h3>
+          <p>تدرب على الامتحانات السابقة واختبر معلوماتك الطبية في كافة الموديولات.</p>
+          <button class="btn" style="margin-top: 15px; width: 100%;">دخول المنصة</button>
+        </div>
+        
+        <div class="edu-card">
+          <span style="font-size: 4rem;">📂</span>
+          <h3>المواد التعليمية والمراجع</h3>
+          <p>مكتبة ضخمة تحتوي على تفريغات، ملخصات، وكتب منهجية بصيغة PDF.</p>
+          <button class="btn btn-outline" style="margin-top: 15px; width: 100%; border-color: var(--primary); color: var(--primary);">تصفح المكتبة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="container">
+    <div class="section-title">
+      <h2>معرض الصور</h2>
+      <p>لقطات من حياة طلابنا وفعاليات الرابطة</p>
+    </div>
+    
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80" alt="طلاب طب">
+        <div class="overlay"><h4>مؤتمر البحث العلمي</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&q=80" alt="طبيب المستقبل">
+        <div class="overlay"><h4>يوم التهيئة للطلاب الجدد</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80" alt="عمليات">
+        <div class="overlay"><h4>ورشة الخياطة الجراحية</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1551076805-e1869043e560?auto=format&fit=crop&q=80" alt="محاضرة">
+        <div class="overlay"><h4>نشاط المكتب الأكاديمي</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="chat-widget">
+    <div class="chat-button" id="chat-toggle">✨</div>
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">
+        <span>مساعد MSA الذكي 🤖</span>
+        <span id="close-chat" style="cursor:pointer; font-size: 1.5rem;">&times;</span>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="msg bot-msg">مرحباً دكتور! أنا المساعد الذكي لرابطة طلاب طب كلية الجزيرة المدعوم بـ Gemini. كيف يمكنني مساعدتك؟</div>
+      </div>
+      <div id="typing-indicator" class="typing">المساعد يكتب...</div>
+      <div class="chat-input">
+        <input type="text" placeholder="اسألني أي شيء..." id="user-input">
+        <button id="send-btn">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <h3 style="margin-bottom: 10px;">رابطة طلاب طب كلية الجزيرة (GCMST MSA)</h3>
+      <p>تم التطوير بواسطة مكتب الذكاء الاصطناعي © 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    // --- إعدادات الذكاء الاصطناعي (Gemini API) ---
+    // تم إدراج المفتاح بناءً على طلبك
+    const API_KEY = "AIzaSyDUTRB_0h3FG2HHDDOZ7riWeHwaXF3-awU"; 
+    const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatWindow = document.getElementById('chat-window');
+    const closeChat = document.getElementById('close-chat');
+    const sendBtn = document.getElementById('send-btn');
+    const userInput = document.getElementById('user-input');
+    const chatBody = document.getElementById('chat-body');
+    const typingIndicator = document.getElementById('typing-indicator');
+
+    // فتح وإغلاق نافذة المحادثة
+    chatToggle.addEventListener('click', () => {
+        chatWindow.classList.toggle('active');
+        if(chatWindow.classList.contains('active')) userInput.focus();
+    });
+    closeChat.addEventListener('click', () => chatWindow.classList.remove('active'));
+
+    // وظيفة إضافة الرسائل
+    function appendMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('msg', sender === 'user' ? 'user-msg' : 'bot-msg');
+        msgDiv.innerText = text;
+        chatBody.appendChild(msgDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // إرسال الطلب لـ Gemini
+    async function fetchGeminiResponse(prompt) {
+        typingIndicator.style.display = 'block';
+        chatBody.scrollTop = chatBody.scrollHeight;
+        
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{ text: `أنت مساعد ذكي لرابطة طلاب طب كلية الجزيرة للعلوم الطبية والتكنولوجيا (GCMST). اسمك "مساعد MSA". أجب بأسلوب مهني وودود واختصار، ودائماً خاطب المستخدم بلقب "دكتور" أو "دكتورة". السؤال هو: ${prompt}` }]
+                    }]
+                })
+            });
+
+            const data = await response.json();
+            typingIndicator.style.display = 'none';
+
+            if (data.candidates && data.candidates[0].content.parts[0].text) {
+                const aiResponse = data.candidates[0].content.parts[0].text;
+                appendMessage(aiResponse, 'bot');
+            } else {
+                throw new Error("استجابة غير صالحة من الخادم");
+            }
+
+        } catch (error) {
+            typingIndicator.style.display = 'none';
+            appendMessage("عذراً دكتور، واجهت مشكلة في الاتصال بالذكاء الاصطناعي. يرجى المحاولة لاحقاً.", "bot");
+            console.error("Gemini API Error:", error);
+        }
+    }
+
+    // التعامل مع ضغطة زر الإرسال
+    function handleSend() {
+        const text = userInput.value.trim();
+        if (text === "") return;
+
+        appendMessage(text, 'user');
+        userInput.value = "";
+        fetchGeminiResponse(text);
+    }
+
+    sendBtn.addEventListener('click', handleSend);
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleSend();
+    });
+
+    // تبديل الوضع الليلي (Dark Mode)
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+          document.body.removeAttribute('data-theme');
+          themeBtn.innerText = '🌙';
+      } else {
+          document.body.setAttribute('data-theme', 'dark');
+          themeBtn.innerText = '☀️';
+      }
+    });
+  </script>
+</body>
+</html>
